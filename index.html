@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quieres salir conmigo?</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Comic Sans MS', sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+    #snoopy {
+  display: block;
+  margin: 20px auto;
+  max-width: 200px;
+  height: auto;  
+}
+@keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* AJUSTES PARA CELULAR */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      #message { font-size: 1rem; }
+      button { padding: 10px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>¿Quieres salir conmigo?</h1>
+  <button id="yesBtn">Sí 💖</button>
+  <button id="noBtn">No 😢</button>
+
+  <div id="message"></div>
+  <img id="snoopy" src="Snoopy.png" alt="Snoopy con corazón">
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const message = document.getElementById('message');
+    const snoopy = document.getElementById('snoopy');
+
+    const frases = [
+      "¿Seguro de que no quieres?",
+      "Eso me pondrá triste 😢",
+      "Di que sí, por favor 🥺",
+      "Estás seguro seguro?",
+      "¡Vamos, di que sí! 💘"
+    ];
+    
+    let fraseIndex = 0;
+
+    // Mueve el botón "No" cuando el mouse se acerca
+    noBtn.addEventListener('mouseover', () => {
+      if (fraseIndex < frases.length) {
+        message.textContent = frases[fraseIndex];
+        fraseIndex++;
+      } else {
+        noBtn.style.display = 'none';
+        message.textContent = "¡Ya no puedes decir que no! 😄";
+      }
+
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener('click', () => {
+  const nombre = localStorage.getItem("nombreUsuario") || "mi amor";
+  message.textContent = `Gracias por decir que sí, ${nombre} 💕. Espero que te sientas igual de emocionada que yo 😍`;
+  snoopy.style.display = 'block';
+  yesBtn.style.display = 'none';
+  noBtn.style.display = 'none';
+
+  // Limpia el nombre guardado para futuras sesiones
+  localStorage.removeItem("nombreUsuario");
+});
+
+  </script>
+
+</body>
+</html>
